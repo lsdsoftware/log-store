@@ -86,7 +86,7 @@ export function makeLogStore<T>({
         const earlierEntries = parseChunk(chunk)
         entries = earlierEntries.concat(entries)
       }
-      return entries.slice(-offset-limit, -offset).reverse()
+      return entries.slice(-(offset + limit), -offset || undefined).reverse()
     },
 
     subscribe(fileName: string) {

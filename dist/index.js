@@ -57,7 +57,7 @@ export function makeLogStore({ workDirConfig, s3StoreConfig, retrievalCacheConfi
                 const earlierEntries = parseChunk(chunk);
                 entries = earlierEntries.concat(entries);
             }
-            return entries.slice(-offset - limit, -offset).reverse();
+            return entries.slice(-(offset + limit), -offset || undefined).reverse();
         },
         subscribe(fileName) {
             return new rxjs.Observable(subscriber => {
